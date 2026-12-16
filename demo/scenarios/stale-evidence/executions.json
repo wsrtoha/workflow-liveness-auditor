@@ -1,0 +1,14 @@
+{
+  "records": [
+    {
+      "ended_at": "2031-05-19T06:29:00Z",
+      "execution_id": "ex-0301",
+      "observed_at": "2031-05-19T06:30:00Z",
+      "started_at": "2031-05-19T06:13:00Z",
+      "status": "SUCCESS",
+      "window_id": "w-0301",
+      "workflow_id": "wf-sierra"
+    }
+  ],
+  "schema_version": 1
+}

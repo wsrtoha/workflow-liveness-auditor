@@ -1,0 +1,266 @@
+{
+  "cases": [
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "R201",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "ended_at": "2031-03-07T04:51:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0002",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "CONFLICTING_RECORD",
+          "MULTIPLE_EXECUTIONS"
+        ],
+        "permutation_invariant": true,
+        "statuses": {
+          "w-0001": "CONFLICT"
+        },
+        "unique_findings": true
+      },
+      "finding": "R10-3",
+      "probe": "Q12a",
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "a quarantined execution still counts toward multiplicity"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "R202",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "delivered_at": "2031-03-07T05:00:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0002",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "CONFLICTING_RECORD",
+          "MULTIPLE_DELIVERIES"
+        ],
+        "permutation_invariant": true,
+        "statuses": {
+          "w-0001": "CONFLICT"
+        },
+        "unique_findings": true,
+        "window_fields": {
+          "w-0001": {
+            "latency_s": null
+          }
+        }
+      },
+      "finding": "R10-3",
+      "probe": "Q12b",
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "a quarantined delivery still counts and no delivery is picked"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "R203",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0002",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0002",
+            "workflow_id": "wf-bravo"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "ended_at": "2031-03-07T04:51:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0002",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0002",
+            "workflow_id": "wf-bravo"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "CONFLICTING_RECORD"
+        ],
+        "permutation_invariant": true,
+        "statuses": {
+          "w-0001": "CONFLICT",
+          "w-0002": "HEALTHY"
+        }
+      },
+      "finding": "R10-3",
+      "probe": "isolation",
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0002",
+            "workflow_id": "wf-bravo"
+          }
+        ]
+      },
+      "title": "a quarantined identity counts only in the window it claims"
+    }
+  ],
+  "note": "Regression cases for defects observed in the version preceding v0.1.2. A wrong row is never edited; it is superseded in an errata file with its reason.",
+  "oracle_version": 1
+}

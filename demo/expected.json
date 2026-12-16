@@ -1,0 +1,90 @@
+{
+  "demo_version": 1,
+  "scenarios": [
+    {
+      "as_of": "2031-05-19T23:47:00Z",
+      "expect_exit": 3,
+      "expect_status": {
+        "w-0401": "UNKNOWN"
+      },
+      "scenario": "coverage-gap",
+      "title": "No execution seen, but the observation stream stopped early: UNKNOWN, not MISSED"
+    },
+    {
+      "as_of": "2031-05-19T23:47:00Z",
+      "expect_exit": 1,
+      "expect_status": {
+        "w-0701": "HEALTHY"
+      },
+      "scenario": "exact-duplicate",
+      "title": "An identical record seen twice is reported, and the window stays healthy"
+    },
+    {
+      "as_of": "2031-05-19T05:59:00Z",
+      "expect_exit": 1,
+      "expect_status": {
+        "w-0201": "MISSING_DELIVERY"
+      },
+      "scenario": "missing-after-deadline",
+      "title": "The same run after its deadline is missing its delivery"
+    },
+    {
+      "as_of": "2031-05-19T23:47:00Z",
+      "expect_exit": 1,
+      "expect_status": {
+        "w-0601": "CONFLICT"
+      },
+      "scenario": "negative-latency",
+      "title": "A delivery earlier than its execution's end is a conflict, never a fast delivery"
+    },
+    {
+      "as_of": "2031-05-19T23:47:00Z",
+      "expect_exit": 3,
+      "expect_status": {},
+      "scenario": "no-windows",
+      "title": "An empty schedule is not a clean result"
+    },
+    {
+      "as_of": "2031-05-19T23:47:00Z",
+      "expect_exit": 1,
+      "expect_status": {
+        "w-0101": "HEALTHY",
+        "w-0102": "MISSING_DELIVERY",
+        "w-0103": "LATE",
+        "w-0104": "MISSED",
+        "w-0105": "FAILED",
+        "w-0106": "INCOMPLETE",
+        "w-0107": "PENDING"
+      },
+      "scenario": "outcomes-side-by-side",
+      "title": "Seven windows, one of each outcome, evaluated at one instant"
+    },
+    {
+      "as_of": "2031-05-19T05:31:00Z",
+      "expect_exit": 0,
+      "expect_status": {
+        "w-0201": "PENDING"
+      },
+      "scenario": "pending-before-deadline",
+      "title": "A successful run before its delivery deadline is pending, not missing"
+    },
+    {
+      "as_of": "2031-05-19T23:47:00Z",
+      "expect_exit": 3,
+      "expect_status": {
+        "w-0301": "UNKNOWN"
+      },
+      "scenario": "stale-evidence",
+      "title": "A success and a delivery observed too long ago give UNKNOWN, not HEALTHY"
+    },
+    {
+      "as_of": "2031-05-19T23:47:00Z",
+      "expect_exit": 1,
+      "expect_status": {
+        "w-0501": "CONFLICT"
+      },
+      "scenario": "two-runs-one-window",
+      "title": "Two executions for one window are a conflict, and neither is picked as the winner"
+    }
+  ]
+}

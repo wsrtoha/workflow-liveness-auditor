@@ -1,0 +1,90 @@
+{
+  "derived_from": {
+    "frozen_sha256": "39c233a85dafa00c066194e88e6ca569ce863ab4fadca1fef2e42b6f1a0702b6",
+    "reason": "The frozen file carried one header field that pointed outside this repository and meant nothing to a reader of it. The published file is the frozen file with that one key removed and nothing else changed: every case is identical.",
+    "removed_keys": [
+      "specification_sha256"
+    ]
+  },
+  "entries": [
+    {
+      "case_id": "O-019",
+      "found_by": "author, on the first run of the implementation against the frozen oracle",
+      "reason": "The frozen fixture was unreachable, not the expectation. Its second variant carried ended_at 2031-03-07T05:02:00Z with observed_at 2031-03-07T04:53:00Z, so started_at <= ended_at <= observed_at did not hold. The schema refuses that record before any identity comparison runs, so the case could only ever produce exit 2 and the expected conflict was unreachable. The expectation is unchanged; only the fixture is corrected, by moving the second variant's observation to 2031-03-07T05:03:00Z.",
+      "replacement": {
+        "as_of": "2031-03-07T23:51:00Z",
+        "case_id": "O-019",
+        "deliveries": {
+          "records": [],
+          "schema_version": 1
+        },
+        "executions": {
+          "records": [
+            {
+              "ended_at": "2031-03-07T04:52:00Z",
+              "execution_id": "ex-0001",
+              "observed_at": "2031-03-07T04:53:00Z",
+              "started_at": "2031-03-07T04:31:00Z",
+              "status": "SUCCESS",
+              "window_id": "w-0001",
+              "workflow_id": "wf-alpha"
+            },
+            {
+              "ended_at": "2031-03-07T05:02:00Z",
+              "execution_id": "ex-0001",
+              "observed_at": "2031-03-07T05:03:00Z",
+              "started_at": "2031-03-07T04:31:00Z",
+              "status": "SUCCESS",
+              "window_id": "w-0001",
+              "workflow_id": "wf-alpha"
+            }
+          ],
+          "schema_version": 1
+        },
+        "expect": {
+          "exit_code": 1,
+          "finding_codes": [
+            "CONFLICTING_RECORD"
+          ],
+          "summary_reason": null,
+          "windows": [
+            {
+              "status": "CONFLICT",
+              "window_id": "w-0001",
+              "workflow_id": "wf-alpha"
+            }
+          ]
+        },
+        "schedule": {
+          "delivery_coverage": {
+            "from": "2031-03-07T00:00:00Z",
+            "through": "2031-03-07T23:51:00Z"
+          },
+          "execution_coverage": {
+            "from": "2031-03-07T00:00:00Z",
+            "through": "2031-03-07T23:51:00Z"
+          },
+          "schema_version": 1,
+          "windows": [
+            {
+              "delivery_grace_s": 1800,
+              "end": "2031-03-07T05:43:00Z",
+              "max_evidence_age_s": 604800,
+              "max_latency_s": 900,
+              "start": "2031-03-07T04:17:00Z",
+              "window_id": "w-0001",
+              "workflow_id": "wf-alpha"
+            }
+          ]
+        },
+        "title": "one execution id carrying two different bodies"
+      }
+    }
+  ],
+  "errata_version": 1,
+  "note": "The frozen oracle is never edited. A row that was wrong when it was frozen is superseded here, with the reason it could not hold.",
+  "supersedes": {
+    "file": "tests/oracle/liveness-oracle-v0.1.0.json",
+    "sha256": "2e103759770ba3ecfb22c1e7ba3d7227d5246ba6499c55f4db10714d855e0fe7"
+  }
+}

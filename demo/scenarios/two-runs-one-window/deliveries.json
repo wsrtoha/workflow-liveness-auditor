@@ -1,0 +1,13 @@
+{
+  "records": [
+    {
+      "delivered_at": "2031-05-19T10:47:00Z",
+      "delivery_id": "dl-0501",
+      "execution_id": "ex-0501",
+      "observed_at": "2031-05-19T10:48:00Z",
+      "window_id": "w-0501",
+      "workflow_id": "wf-uniform"
+    }
+  ],
+  "schema_version": 1
+}

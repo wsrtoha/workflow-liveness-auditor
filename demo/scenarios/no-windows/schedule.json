@@ -1,0 +1,12 @@
+{
+  "delivery_coverage": {
+    "from": "2031-05-19T00:00:00Z",
+    "through": "2031-05-19T23:47:00Z"
+  },
+  "execution_coverage": {
+    "from": "2031-05-19T00:00:00Z",
+    "through": "2031-05-19T23:47:00Z"
+  },
+  "schema_version": 1,
+  "windows": []
+}

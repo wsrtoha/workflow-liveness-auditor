@@ -1,0 +1,21 @@
+{
+  "records": [
+    {
+      "delivered_at": "2031-05-19T02:51:00Z",
+      "delivery_id": "dl-0101",
+      "execution_id": "ex-0101",
+      "observed_at": "2031-05-19T02:52:00Z",
+      "window_id": "w-0101",
+      "workflow_id": "wf-kilo"
+    },
+    {
+      "delivered_at": "2031-05-19T03:07:00Z",
+      "delivery_id": "dl-0103",
+      "execution_id": "ex-0103",
+      "observed_at": "2031-05-19T03:08:00Z",
+      "window_id": "w-0103",
+      "workflow_id": "wf-mike"
+    }
+  ],
+  "schema_version": 1
+}

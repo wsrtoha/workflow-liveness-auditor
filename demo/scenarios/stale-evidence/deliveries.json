@@ -1,0 +1,13 @@
+{
+  "records": [
+    {
+      "delivered_at": "2031-05-19T06:41:00Z",
+      "delivery_id": "dl-0301",
+      "execution_id": "ex-0301",
+      "observed_at": "2031-05-19T06:42:00Z",
+      "window_id": "w-0301",
+      "workflow_id": "wf-sierra"
+    }
+  ],
+  "schema_version": 1
+}

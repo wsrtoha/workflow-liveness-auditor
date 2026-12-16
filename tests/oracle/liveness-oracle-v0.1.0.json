@@ -1,0 +1,2447 @@
+{
+  "cases": [
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-001",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 0,
+        "finding_codes": [],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "HEALTHY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "success delivered inside latency and deadline"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-002",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:12:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:13:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "LATE_DELIVERY"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "LATE",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "delivery later than max latency"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-003",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T06:20:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T06:21:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "LATE_DELIVERY"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "LATE",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "delivery after the deadline and over latency"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-004",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T06:20:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T06:21:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T06:10:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T06:11:00Z",
+            "started_at": "2031-03-07T05:40:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "LATE_DELIVERY"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "LATE",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "within latency but after the deadline"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-005",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "MISSING_DELIVERY"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "MISSING_DELIVERY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "success with no delivery after the deadline"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-006",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "MISSED_EXECUTION"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "MISSED",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "no execution after the window closed"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-007",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "FAILED",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "EXECUTION_FAILED"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "FAILED",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "terminal failed execution"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-008",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": null,
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "RUNNING",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "EXECUTION_INCOMPLETE"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "INCOMPLETE",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "running execution after the window closed"
+    },
+    {
+      "as_of": "2031-03-07T05:00:00Z",
+      "case_id": "O-009",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 0,
+        "finding_codes": [],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "PENDING",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T05:00:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T05:00:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "evaluation instant inside the window"
+    },
+    {
+      "as_of": "2031-03-07T06:00:00Z",
+      "case_id": "O-010",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 0,
+        "finding_codes": [],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "PENDING",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T06:00:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T06:00:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "success before the delivery deadline"
+    },
+    {
+      "as_of": "2031-03-07T07:00:00Z",
+      "case_id": "O-011",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 3,
+        "finding_codes": [
+          "STALE_EVIDENCE"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "UNKNOWN",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T07:00:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T07:00:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 3600,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "observation older than the freshness threshold"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-012",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 3,
+        "finding_codes": [
+          "INSUFFICIENT_COVERAGE"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "UNKNOWN",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T05:00:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T05:00:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "coverage ends before the required decision interval"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-013",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "ended_at": "2031-03-07T04:56:00Z",
+            "execution_id": "ex-0002",
+            "observed_at": "2031-03-07T04:57:00Z",
+            "started_at": "2031-03-07T04:35:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "MULTIPLE_EXECUTIONS"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "CONFLICT",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "two distinct executions claim one window"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-014",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "delivered_at": "2031-03-07T05:05:00Z",
+            "delivery_id": "dl-0002",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:06:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "MULTIPLE_DELIVERIES"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "CONFLICT",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "two distinct deliveries claim one execution"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-015",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T04:40:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:41:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "NEGATIVE_LATENCY"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "CONFLICT",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "delivery earlier than the execution end"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-016",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "FAILED",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "CORRELATION_MISMATCH",
+          "EXECUTION_FAILED"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "CONFLICT",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "delivery attached to a failed execution"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-017",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T06:20:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T06:21:00Z",
+            "started_at": "2031-03-07T06:00:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "OUTSIDE_WINDOW"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "CONFLICT",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "execution started after the window closed"
+    },
+    {
+      "as_of": "2031-03-07T05:50:00Z",
+      "case_id": "O-018",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T06:30:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "FUTURE_EVIDENCE"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "CONFLICT",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T05:50:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T05:50:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "record observed after the evaluation instant"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-019",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "ended_at": "2031-03-07T05:02:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "CONFLICTING_RECORD"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "CONFLICT",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "one execution id carrying two different bodies"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-022",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0003",
+            "execution_id": "ex-9999",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "CORRELATION_MISMATCH"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "CONFLICT",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "delivery naming an execution that does not exist"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-020",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "DUPLICATE_RECORD"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "HEALTHY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "identical execution record repeated"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-021",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0004",
+            "execution_id": "ex-0007",
+            "observed_at": "2031-03-07T05:02:00Z",
+            "window_id": "w-0099",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "ORPHAN_DELIVERY",
+          "UNKNOWN_WINDOW"
+        ],
+        "global_finding_codes": [
+          "ORPHAN_DELIVERY",
+          "UNKNOWN_WINDOW"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "HEALTHY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "delivery for a window the schedule does not hold"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-023",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 3,
+        "finding_codes": [],
+        "summary_reason": "NO_WINDOWS",
+        "windows": []
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": []
+      },
+      "title": "no windows, no records, coverage asserted"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-036",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T04:50:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:51:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:40:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:41:00Z",
+            "started_at": "2031-03-07T04:17:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 0,
+        "finding_codes": [],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "HEALTHY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "execution started exactly at the window start"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-037",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T06:00:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T06:01:00Z",
+            "started_at": "2031-03-07T05:43:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "OUTSIDE_WINDOW"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "CONFLICT",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "execution started exactly at the window end"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-038",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T06:13:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T06:14:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T05:58:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:59:00Z",
+            "started_at": "2031-03-07T05:40:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 0,
+        "finding_codes": [],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "HEALTHY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "delivery exactly at the deadline"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-039",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:07:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T05:08:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 0,
+        "finding_codes": [],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "HEALTHY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "latency exactly at the maximum"
+    },
+    {
+      "as_of": "2031-03-07T07:00:00Z",
+      "case_id": "O-040",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T06:00:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T06:00:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 0,
+        "finding_codes": [],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "HEALTHY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T07:00:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T07:00:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 3600,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "observation age exactly at the threshold"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-041",
+      "deliveries": {
+        "records": [
+          {
+            "delivered_at": "2031-03-07T05:01:00Z",
+            "delivery_id": "dl-0001",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T23:51:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 0,
+        "finding_codes": [],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "HEALTHY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "record observed exactly at the evaluation instant"
+    },
+    {
+      "as_of": "2031-03-07T05:43:00Z",
+      "case_id": "O-042",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "MISSED_EXECUTION"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "MISSED",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T05:43:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T05:43:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "evaluation instant exactly at the window end"
+    },
+    {
+      "as_of": "2031-03-07T06:13:00Z",
+      "case_id": "O-043",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 1,
+        "finding_codes": [
+          "MISSING_DELIVERY"
+        ],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "MISSING_DELIVERY",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T06:13:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T06:13:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "evaluation instant exactly at the deadline"
+    },
+    {
+      "as_of": "2031-03-07T03:00:00Z",
+      "case_id": "O-044",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "exit_code": 0,
+        "finding_codes": [],
+        "summary_reason": null,
+        "windows": [
+          {
+            "status": "PENDING",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T03:00:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T03:00:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "window entirely in the future"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-024",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [
+          {
+            "ended_at": "2031-03-07T04:52:00Z",
+            "execution_id": "ex-0001",
+            "observed_at": "2031-03-07T04:53:00Z",
+            "started_at": "2031-03-07T04:31:00Z",
+            "status": "SUCCESS",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "INPUT_SCHEMA",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": []
+      },
+      "title": "no windows but records present"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-025",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "INPUT_UNKNOWN_KEY",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "unexpected_key": 1,
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "unknown key in a window object"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-026",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "INPUT_DUPLICATE_KEY",
+        "exit_code": 2
+      },
+      "schedule": "__DUPLICATE_KEY__",
+      "title": "duplicate key in the input document"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-027",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "INPUT_TYPE",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": true,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "boolean supplied where an integer is required"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-028",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "INPUT_TIME_FORMAT",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00+00:00",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "timestamp carrying an offset"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-029",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "INPUT_TIME_FORMAT",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-02-30T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "timestamp naming a date that does not exist"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-030",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "CONFIG_WINDOW_OVERLAP",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          },
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T06:30:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T05:00:00Z",
+            "window_id": "w-0002",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "two windows of one workflow overlapping"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-031",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "CONFIG_LATENCY_BOUNDS",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 600,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "maximum latency larger than the grace period"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-032",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "INPUT_ID_FORMAT",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "WF-Alpha"
+          }
+        ]
+      },
+      "title": "identifier outside the permitted pattern"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-033",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "INPUT_DEPTH",
+        "exit_code": 2
+      },
+      "schedule": "__DEEP__",
+      "title": "document nested deeper than the limit"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-034",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "CONFIG_COVERAGE",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-08T05:00:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-08T05:00:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T05:43:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T04:17:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "coverage reaching past the evaluation instant"
+    },
+    {
+      "as_of": "2031-03-07T23:51:00Z",
+      "case_id": "O-035",
+      "deliveries": {
+        "records": [],
+        "schema_version": 1
+      },
+      "executions": {
+        "records": [],
+        "schema_version": 1
+      },
+      "expect": {
+        "error_code": "CONFIG_WINDOW_BOUNDS",
+        "exit_code": 2
+      },
+      "schedule": {
+        "delivery_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "execution_coverage": {
+          "from": "2031-03-07T00:00:00Z",
+          "through": "2031-03-07T23:51:00Z"
+        },
+        "schema_version": 1,
+        "windows": [
+          {
+            "delivery_grace_s": 1800,
+            "end": "2031-03-07T04:17:00Z",
+            "max_evidence_age_s": 604800,
+            "max_latency_s": 900,
+            "start": "2031-03-07T05:43:00Z",
+            "window_id": "w-0001",
+            "workflow_id": "wf-alpha"
+          }
+        ]
+      },
+      "title": "window start not earlier than its end"
+    }
+  ],
+  "frozen_at": "2026-12-15T08:28:00Z",
+  "note": "Literal expectations written before any implementation module existed. A wrong row is never edited; it is superseded in an errata file with its reason.",
+  "oracle_version": 1
+}

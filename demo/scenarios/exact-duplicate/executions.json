@@ -1,0 +1,23 @@
+{
+  "records": [
+    {
+      "ended_at": "2031-05-19T14:21:00Z",
+      "execution_id": "ex-0701",
+      "observed_at": "2031-05-19T14:22:00Z",
+      "started_at": "2031-05-19T14:09:00Z",
+      "status": "SUCCESS",
+      "window_id": "w-0701",
+      "workflow_id": "wf-whiskey"
+    },
+    {
+      "ended_at": "2031-05-19T14:21:00Z",
+      "execution_id": "ex-0701",
+      "observed_at": "2031-05-19T14:22:00Z",
+      "started_at": "2031-05-19T14:09:00Z",
+      "status": "SUCCESS",
+      "window_id": "w-0701",
+      "workflow_id": "wf-whiskey"
+    }
+  ],
+  "schema_version": 1
+}

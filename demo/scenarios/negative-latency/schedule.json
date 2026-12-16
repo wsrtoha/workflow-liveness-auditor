@@ -1,0 +1,22 @@
+{
+  "delivery_coverage": {
+    "from": "2031-05-19T00:00:00Z",
+    "through": "2031-05-19T23:47:00Z"
+  },
+  "execution_coverage": {
+    "from": "2031-05-19T00:00:00Z",
+    "through": "2031-05-19T23:47:00Z"
+  },
+  "schema_version": 1,
+  "windows": [
+    {
+      "delivery_grace_s": 1500,
+      "end": "2031-05-19T13:13:00Z",
+      "max_evidence_age_s": 604800,
+      "max_latency_s": 700,
+      "start": "2031-05-19T12:07:00Z",
+      "window_id": "w-0601",
+      "workflow_id": "wf-victor"
+    }
+  ]
+}

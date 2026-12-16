@@ -1,0 +1,50 @@
+{
+  "records": [
+    {
+      "ended_at": "2031-05-19T02:44:00Z",
+      "execution_id": "ex-0101",
+      "observed_at": "2031-05-19T02:45:00Z",
+      "started_at": "2031-05-19T02:27:00Z",
+      "status": "SUCCESS",
+      "window_id": "w-0101",
+      "workflow_id": "wf-kilo"
+    },
+    {
+      "ended_at": "2031-05-19T02:44:00Z",
+      "execution_id": "ex-0102",
+      "observed_at": "2031-05-19T02:45:00Z",
+      "started_at": "2031-05-19T02:27:00Z",
+      "status": "SUCCESS",
+      "window_id": "w-0102",
+      "workflow_id": "wf-lima"
+    },
+    {
+      "ended_at": "2031-05-19T02:44:00Z",
+      "execution_id": "ex-0103",
+      "observed_at": "2031-05-19T02:45:00Z",
+      "started_at": "2031-05-19T02:27:00Z",
+      "status": "SUCCESS",
+      "window_id": "w-0103",
+      "workflow_id": "wf-mike"
+    },
+    {
+      "ended_at": "2031-05-19T02:39:00Z",
+      "execution_id": "ex-0105",
+      "observed_at": "2031-05-19T02:40:00Z",
+      "started_at": "2031-05-19T02:27:00Z",
+      "status": "FAILED",
+      "window_id": "w-0105",
+      "workflow_id": "wf-oscar"
+    },
+    {
+      "ended_at": null,
+      "execution_id": "ex-0106",
+      "observed_at": "2031-05-19T02:31:00Z",
+      "started_at": "2031-05-19T02:27:00Z",
+      "status": "RUNNING",
+      "window_id": "w-0106",
+      "workflow_id": "wf-papa"
+    }
+  ],
+  "schema_version": 1
+}

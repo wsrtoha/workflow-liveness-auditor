@@ -1,0 +1,171 @@
+{
+  "counts": {
+    "FAIL": 0,
+    "LIMITATION": 2,
+    "PASS": 9
+  },
+  "results": [
+    {
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "expected_statuses": {
+        "w-0401": "UNKNOWN"
+      },
+      "finding_codes": [
+        "INSUFFICIENT_COVERAGE"
+      ],
+      "result": "PASS",
+      "scenario": "coverage-gap",
+      "statuses": {
+        "w-0401": "UNKNOWN"
+      },
+      "title": "No execution seen, but the observation stream stopped early: UNKNOWN, not MISSED"
+    },
+    {
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_statuses": {
+        "w-0701": "HEALTHY"
+      },
+      "finding_codes": [
+        "DUPLICATE_RECORD"
+      ],
+      "result": "PASS",
+      "scenario": "exact-duplicate",
+      "statuses": {
+        "w-0701": "HEALTHY"
+      },
+      "title": "An identical record seen twice is reported, and the window stays healthy"
+    },
+    {
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_statuses": {
+        "w-0201": "MISSING_DELIVERY"
+      },
+      "finding_codes": [
+        "MISSING_DELIVERY"
+      ],
+      "result": "PASS",
+      "scenario": "missing-after-deadline",
+      "statuses": {
+        "w-0201": "MISSING_DELIVERY"
+      },
+      "title": "The same run after its deadline is missing its delivery"
+    },
+    {
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_statuses": {
+        "w-0601": "CONFLICT"
+      },
+      "finding_codes": [
+        "NEGATIVE_LATENCY"
+      ],
+      "result": "PASS",
+      "scenario": "negative-latency",
+      "statuses": {
+        "w-0601": "CONFLICT"
+      },
+      "title": "A delivery earlier than its execution's end is a conflict, never a fast delivery"
+    },
+    {
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "expected_statuses": {},
+      "finding_codes": [],
+      "result": "PASS",
+      "scenario": "no-windows",
+      "statuses": {},
+      "title": "An empty schedule is not a clean result"
+    },
+    {
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_statuses": {
+        "w-0101": "HEALTHY",
+        "w-0102": "MISSING_DELIVERY",
+        "w-0103": "LATE",
+        "w-0104": "MISSED",
+        "w-0105": "FAILED",
+        "w-0106": "INCOMPLETE",
+        "w-0107": "PENDING"
+      },
+      "finding_codes": [
+        "EXECUTION_FAILED",
+        "EXECUTION_INCOMPLETE",
+        "LATE_DELIVERY",
+        "MISSED_EXECUTION",
+        "MISSING_DELIVERY"
+      ],
+      "result": "PASS",
+      "scenario": "outcomes-side-by-side",
+      "statuses": {
+        "w-0101": "HEALTHY",
+        "w-0102": "MISSING_DELIVERY",
+        "w-0103": "LATE",
+        "w-0104": "MISSED",
+        "w-0105": "FAILED",
+        "w-0106": "INCOMPLETE",
+        "w-0107": "PENDING"
+      },
+      "title": "Seven windows, one of each outcome, evaluated at one instant"
+    },
+    {
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "expected_statuses": {
+        "w-0201": "PENDING"
+      },
+      "finding_codes": [],
+      "result": "PASS",
+      "scenario": "pending-before-deadline",
+      "statuses": {
+        "w-0201": "PENDING"
+      },
+      "title": "A successful run before its delivery deadline is pending, not missing"
+    },
+    {
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "expected_statuses": {
+        "w-0301": "UNKNOWN"
+      },
+      "finding_codes": [
+        "STALE_EVIDENCE"
+      ],
+      "result": "PASS",
+      "scenario": "stale-evidence",
+      "statuses": {
+        "w-0301": "UNKNOWN"
+      },
+      "title": "A success and a delivery observed too long ago give UNKNOWN, not HEALTHY"
+    },
+    {
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "expected_statuses": {
+        "w-0501": "CONFLICT"
+      },
+      "finding_codes": [
+        "MULTIPLE_EXECUTIONS"
+      ],
+      "result": "PASS",
+      "scenario": "two-runs-one-window",
+      "statuses": {
+        "w-0501": "CONFLICT"
+      },
+      "title": "Two executions for one window are a conflict, and neither is picked as the winner"
+    },
+    {
+      "result": "LIMITATION",
+      "scenario": "no-live-system",
+      "title": "The laboratory reads recorded synthetic evidence at an instant the caller supplies. It does not observe a running system and says nothing about one."
+    },
+    {
+      "result": "LIMITATION",
+      "scenario": "no-remediation",
+      "title": "A finding is reported and nothing else happens. There is no retry, no alert, no repair and no write to any input."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "delivery_coverage": {
+    "from": "2031-05-19T00:00:00Z",
+    "through": "2031-05-19T08:40:00Z"
+  },
+  "execution_coverage": {
+    "from": "2031-05-19T00:00:00Z",
+    "through": "2031-05-19T08:40:00Z"
+  },
+  "schema_version": 1,
+  "windows": [
+    {
+      "delivery_grace_s": 1500,
+      "end": "2031-05-19T09:17:00Z",
+      "max_evidence_age_s": 604800,
+      "max_latency_s": 700,
+      "start": "2031-05-19T08:03:00Z",
+      "window_id": "w-0401",
+      "workflow_id": "wf-tango"
+    }
+  ]
+}

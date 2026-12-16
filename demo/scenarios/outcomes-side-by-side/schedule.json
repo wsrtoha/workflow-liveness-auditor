@@ -1,0 +1,76 @@
+{
+  "delivery_coverage": {
+    "from": "2031-05-19T00:00:00Z",
+    "through": "2031-05-19T23:47:00Z"
+  },
+  "execution_coverage": {
+    "from": "2031-05-19T00:00:00Z",
+    "through": "2031-05-19T23:47:00Z"
+  },
+  "schema_version": 1,
+  "windows": [
+    {
+      "delivery_grace_s": 1500,
+      "end": "2031-05-19T03:29:00Z",
+      "max_evidence_age_s": 604800,
+      "max_latency_s": 700,
+      "start": "2031-05-19T02:13:00Z",
+      "window_id": "w-0101",
+      "workflow_id": "wf-kilo"
+    },
+    {
+      "delivery_grace_s": 1500,
+      "end": "2031-05-19T03:29:00Z",
+      "max_evidence_age_s": 604800,
+      "max_latency_s": 700,
+      "start": "2031-05-19T02:13:00Z",
+      "window_id": "w-0102",
+      "workflow_id": "wf-lima"
+    },
+    {
+      "delivery_grace_s": 1500,
+      "end": "2031-05-19T03:29:00Z",
+      "max_evidence_age_s": 604800,
+      "max_latency_s": 700,
+      "start": "2031-05-19T02:13:00Z",
+      "window_id": "w-0103",
+      "workflow_id": "wf-mike"
+    },
+    {
+      "delivery_grace_s": 1500,
+      "end": "2031-05-19T03:29:00Z",
+      "max_evidence_age_s": 604800,
+      "max_latency_s": 700,
+      "start": "2031-05-19T02:13:00Z",
+      "window_id": "w-0104",
+      "workflow_id": "wf-november"
+    },
+    {
+      "delivery_grace_s": 1500,
+      "end": "2031-05-19T03:29:00Z",
+      "max_evidence_age_s": 604800,
+      "max_latency_s": 700,
+      "start": "2031-05-19T02:13:00Z",
+      "window_id": "w-0105",
+      "workflow_id": "wf-oscar"
+    },
+    {
+      "delivery_grace_s": 1500,
+      "end": "2031-05-19T03:29:00Z",
+      "max_evidence_age_s": 604800,
+      "max_latency_s": 700,
+      "start": "2031-05-19T02:13:00Z",
+      "window_id": "w-0106",
+      "workflow_id": "wf-papa"
+    },
+    {
+      "delivery_grace_s": 1500,
+      "end": "2031-05-19T23:59:00Z",
+      "max_evidence_age_s": 604800,
+      "max_latency_s": 700,
+      "start": "2031-05-19T21:41:00Z",
+      "window_id": "w-0107",
+      "workflow_id": "wf-quebec"
+    }
+  ]
+}

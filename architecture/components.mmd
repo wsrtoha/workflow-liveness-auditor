@@ -1,0 +1,9 @@
+flowchart TD
+  IN[/"three read-only JSON files<br/>schedule, executions, deliveries"/] --> READ[strict reader<br/>ordinary files only, bounded, closed schemas]
+  ASOF[/"evaluation instant<br/>--as-of, supplied by the caller"/] --> READ
+  READ -- refused --> ERR[one error object<br/>exit 2, no report]
+  READ --> DEDUP[identity check<br/>exact repeats noted, conflicting bodies quarantined]
+  DEDUP --> ATTR[attribution<br/>record to window, unknown windows reported]
+  ATTR --> TABLE[decision table<br/>first applicable rule wins]
+  TABLE --> REPORT[report<br/>windows, findings, coverage, summary]
+  REPORT --> OUT[/"JSON or Markdown on stdout<br/>exit 0, 1 or 3"/]
